@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { formatCurrency } from '../../utils/formatCurrency';
 import useCartStore from '../../store/cartStore';
 import QuantityControl from '../common/QuantityControl';
+import FallbackImage from '../common/FallbackImage';
 import ImageLightbox from './ImageLightbox';
 
 // Inline YouTube icon
@@ -19,7 +20,7 @@ const YoutubeIcon = ({ size = 16, className = '' }) => (
 );
 
 
-const ProductCard = ({ product, viewMode = 'grid', globalDiscount = 0 }) => {
+const ProductCard = ({ product, viewMode = 'grid', globalDiscount = 0, logoUrl = '/riyan-crackers-logo.png' }) => {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const { addItem, incrementItem, decrementItem, getItemQuantity, setItemQuantity } = useCartStore();
 
@@ -54,11 +55,13 @@ const ProductCard = ({ product, viewMode = 'grid', globalDiscount = 0 }) => {
             className="w-16 h-16 flex-shrink-0 rounded-xl overflow-hidden bg-gray-50 cursor-pointer relative"
             onClick={() => product.image?.url && setLightboxOpen(true)}
           >
-            {product.image?.url ? (
-              <img src={product.image.url} alt={product.name} className="w-full h-full object-cover" />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center text-text-secondary text-xs">No Image</div>
-            )}
+            <FallbackImage
+              src={product.image?.url}
+              fallbackSrc={logoUrl}
+              alt={product.name}
+              className="w-full h-full object-cover"
+              fallbackClassName="w-full h-full object-contain p-1.5 bg-white"
+            />
             {hasDiscount && (
               <span className="absolute top-0.5 left-0.5 bg-red-600 text-white text-[8px] font-bold px-1 py-0.5 rounded-full z-10 leading-none">
                 {Math.round(discountVal)}%
@@ -127,11 +130,13 @@ const ProductCard = ({ product, viewMode = 'grid', globalDiscount = 0 }) => {
           className="h-36 sm:h-44 bg-gray-50 overflow-hidden cursor-pointer relative"
           onClick={() => product.image?.url && setLightboxOpen(true)}
         >
-          {product.image?.url ? (
-            <img src={product.image.url} alt={product.name} className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center text-text-secondary text-sm">No Image</div>
-          )}
+          <FallbackImage
+            src={product.image?.url}
+            fallbackSrc={logoUrl}
+            alt={product.name}
+            className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+            fallbackClassName="w-full h-full object-contain p-4 bg-white"
+          />
           {hasDiscount && (
             <span className="absolute top-2 left-2 bg-red-600 shadow-md text-white text-xs font-bold px-2.5 py-1 rounded-full z-10">
               {Math.round(discountVal)}% OFF

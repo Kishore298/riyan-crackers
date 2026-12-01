@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, Edit2, Trash2, X, Image as ImageIcon } from 'lucide-react';
+import { Plus, Edit2, Trash2, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 import API from '../api/axios';
 import { formatCurrency } from '../utils/format';
@@ -169,11 +169,12 @@ const CombosPage = () => {
                     <td>
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-lg overflow-hidden bg-gray-100 flex-shrink-0">
-                          {combo.image?.url ? (
-                            <img src={combo.image.url} alt="" className="w-full h-full object-cover"/>
-                          ) : (
-                            <ImageIcon className="w-5 h-5 m-2.5 text-gray-400" />
-                          )}
+                          <img
+                            src={combo.image?.url || '/riyan-crackers-logo.png'}
+                            alt={combo.name}
+                            onError={(e) => { e.currentTarget.src = '/riyan-crackers-logo.png'; }}
+                            className={`w-full h-full ${combo.image?.url ? 'object-cover' : 'object-contain p-1 bg-white'}`}
+                          />
                         </div>
                         <span className="font-medium text-text-primary">{combo.name}</span>
                       </div>

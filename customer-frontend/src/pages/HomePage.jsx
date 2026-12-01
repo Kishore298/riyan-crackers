@@ -220,7 +220,12 @@ const HomePage = ({ settings }) => {
                   : "flex flex-col gap-3"
                 }>
                   {filteredCombos.map(combo => (
-                    <ComboCard key={combo._id} combo={combo} viewMode={viewMode} />
+                    <ComboCard
+                      key={combo._id}
+                      combo={combo}
+                      viewMode={viewMode}
+                      logoUrl={settings?.business?.logo?.url || '/riyan-crackers-logo.png'}
+                    />
                   ))}
                 </div>
               </section>
@@ -252,7 +257,13 @@ const HomePage = ({ settings }) => {
                       : "flex flex-col gap-3"
                     }>
                       {categoryProducts.map(product => (
-                        <ProductCard key={product._id} product={product} viewMode={viewMode} globalDiscount={settings?.pricing?.globalDiscount} />
+                        <ProductCard
+                          key={product._id}
+                          product={product}
+                          viewMode={viewMode}
+                          globalDiscount={settings?.pricing?.globalDiscount}
+                          logoUrl={settings?.business?.logo?.url || '/riyan-crackers-logo.png'}
+                        />
                       ))}
                     </div>
                   </section>

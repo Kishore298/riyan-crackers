@@ -23,7 +23,7 @@ const getEmailTemplate = (content) => {
   return `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
       <div style="background-color: #7c3aed; padding: 24px; text-align: center;">
-        <img src="cid:paapi-logo" alt="Paapi Crackers Logo" style="height: 60px; object-fit: contain; margin-bottom: 0;" />
+        <img src="cid:riyan-crackers-logo" alt="Riyan Crackers Logo" style="height: 60px; object-fit: contain; margin-bottom: 0;" />
       </div>
       <div style="padding: 30px; color: #374151; line-height: 1.6; font-size: 15px;">
         ${content}
@@ -50,12 +50,12 @@ const sendEmail = async ({ to, subject, html, text, attachments = [] }) => {
     const finalHtml = getEmailTemplate(html);
     
     // Add logo to attachments for inline CID usage
-    const logoPath = path.join(__dirname, '../public/paapi-logo.png');
+    const logoPath = path.join(__dirname, '../public/riyan-crackers-logo.png');
     if (fs.existsSync(logoPath)) {
       attachments.push({
-        filename: 'paapi-logo.png',
+        filename: 'riyan-crackers-logo.png',
         path: logoPath,
-        cid: 'paapi-logo' // same cid value as in the html img src
+        cid: 'riyan-crackers-logo' // same cid value as in the html img src
       });
     }
 

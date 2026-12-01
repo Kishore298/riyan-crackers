@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Search, Plus, Edit2, Trash2, Image as ImageIcon, X, Barcode, Printer, Upload, GripVertical } from 'lucide-react';
+import { Search, Plus, Edit2, Trash2, X, Barcode, Printer, Upload, GripVertical } from 'lucide-react';
 import JsBarcode from 'jsbarcode';
 import toast from 'react-hot-toast';
 import API from '../api/axios';
@@ -380,11 +380,12 @@ const ProductsPage = () => {
                           <GripVertical size={16} className="text-gray-400 flex-shrink-0" />
                         )}
                         <div className="w-10 h-10 rounded-lg overflow-hidden bg-gray-100 flex-shrink-0">
-                          {product.image?.url ? (
-                            <img src={product.image.url} alt="" className="w-full h-full object-cover"/>
-                          ) : (
-                            <ImageIcon className="w-5 h-5 m-2.5 text-gray-400" />
-                          )}
+                          <img
+                            src={product.image?.url || '/riyan-crackers-logo.png'}
+                            alt={product.name}
+                            onError={(e) => { e.currentTarget.src = '/riyan-crackers-logo.png'; }}
+                            className={`w-full h-full ${product.image?.url ? 'object-cover' : 'object-contain p-1 bg-white'}`}
+                          />
                         </div>
                         <div>
                           <p className="font-medium text-text-primary">{product.name}</p>

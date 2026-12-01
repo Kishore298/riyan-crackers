@@ -120,7 +120,7 @@ function App() {
           <Route path="/checkout" element={<CheckoutPage settings={settings} />} />
           <Route path="/order-success/:orderId" element={<OrderSuccessPage settings={settings} />} />
           <Route path="/my-orders" element={<MyOrdersPage />} />
-          <Route path="/order/:orderId" element={<OrderDetailsPage />} />
+          <Route path="/order/:orderId" element={<OrderDetailsPage settings={settings} />} />
           <Route path="/notifications" element={<NotificationsPage />} />
           <Route path="/contact" element={<ContactUsPage settings={settings} />} />
           <Route path="/terms" element={<TermsPage />} />

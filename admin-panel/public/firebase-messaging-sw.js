@@ -21,8 +21,8 @@ messaging.onBackgroundMessage((payload) => {
   const notificationTitle = payload.notification.title;
   const notificationOptions = {
     body: payload.notification.body,
-    icon: '/logo192.png',
-    badge: '/logo192.png'
+    icon: '/riyan-crackers-logo.png',
+    badge: '/riyan-crackers-logo.png'
   };
 
   self.registration.showNotification(notificationTitle, notificationOptions);

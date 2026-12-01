@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import { formatCurrency } from '../../utils/formatCurrency';
 import useCartStore from '../../store/cartStore';
 import QuantityControl from '../common/QuantityControl';
+import FallbackImage from '../common/FallbackImage';
 import ImageLightbox from './ImageLightbox';
 
-const ComboCard = ({ combo, viewMode = 'grid' }) => {
+const ComboCard = ({ combo, viewMode = 'grid', logoUrl = '/riyan-crackers-logo.png' }) => {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const { addItem, incrementItem, decrementItem, getItemQuantity } = useCartStore();
 
@@ -19,11 +20,13 @@ const ComboCard = ({ combo, viewMode = 'grid' }) => {
             className="w-20 h-20 flex-shrink-0 rounded-xl overflow-hidden bg-gray-50 cursor-pointer"
             onClick={() => combo.image?.url && setLightboxOpen(true)}
           >
-            {combo.image?.url ? (
-              <img src={combo.image.url} alt={combo.name} className="w-full h-full object-cover" />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center text-text-secondary text-xs">Combo</div>
-            )}
+            <FallbackImage
+              src={combo.image?.url}
+              fallbackSrc={logoUrl}
+              alt={combo.name}
+              className="w-full h-full object-cover"
+              fallbackClassName="w-full h-full object-contain p-1.5 bg-white"
+            />
           </div>
 
           <div className="flex-1 min-w-0">
@@ -65,11 +68,13 @@ const ComboCard = ({ combo, viewMode = 'grid' }) => {
           className="aspect-square bg-gray-50 overflow-hidden cursor-pointer relative"
           onClick={() => combo.image?.url && setLightboxOpen(true)}
         >
-          {combo.image?.url ? (
-            <img src={combo.image.url} alt={combo.name} className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center text-text-secondary">Combo</div>
-          )}
+          <FallbackImage
+            src={combo.image?.url}
+            fallbackSrc={logoUrl}
+            alt={combo.name}
+            className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+            fallbackClassName="w-full h-full object-contain p-4 bg-white"
+          />
           <span className="absolute top-2 left-2 badge bg-primary text-white text-[10px]">COMBO</span>
           {combo.savings > 0 && (
             <span className="absolute top-2 right-2 bg-discount text-white text-[10px] font-bold px-2 py-0.5 rounded-lg">

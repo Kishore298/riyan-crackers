@@ -4,8 +4,9 @@ import { ArrowLeft, Package, MapPin, CreditCard, Download, FileText } from 'luci
 import API from '../api/axios';
 import { formatCurrency, formatDateTime } from '../utils/formatCurrency';
 import { STATUS_COLORS, API_BASE_URL } from '../utils/constants';
+import FallbackImage from '../components/common/FallbackImage';
 
-const OrderDetailsPage = () => {
+const OrderDetailsPage = ({ settings }) => {
   const { orderId } = useParams();
   const [order, setOrder] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -126,11 +127,13 @@ const OrderDetailsPage = () => {
           {order.items.map((item, idx) => (
             <div key={idx} className="p-4 sm:p-5 flex gap-4 items-center">
               <div className="w-16 h-16 rounded-xl overflow-hidden bg-gray-100 flex-shrink-0">
-                {item.productSnapshot?.image ? (
-                  <img src={item.productSnapshot.image} alt={item.productSnapshot.name} className="w-full h-full object-cover"/>
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-[10px] text-text-secondary">Image</div>
-                )}
+                <FallbackImage
+                  src={item.productSnapshot?.image}
+                  fallbackSrc={settings?.business?.logo?.url || '/riyan-crackers-logo.png'}
+                  alt={item.productSnapshot.name}
+                  className="w-full h-full object-cover"
+                  fallbackClassName="w-full h-full object-contain p-1.5 bg-white"
+                />
               </div>
               <div className="flex-1 min-w-0">
                 <h4 className="font-semibold text-text-primary text-sm line-clamp-1">{item.productSnapshot.name}</h4>

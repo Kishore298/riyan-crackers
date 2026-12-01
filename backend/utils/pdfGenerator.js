@@ -22,7 +22,7 @@ const generateInvoicePDF = (invoice) => {
       const bgPurple = '#f3e8ff';
 
       // ---- HEADER ----
-      const logoPath = path.join(__dirname, '../public/paapi-logo.png');
+      const logoPath = path.join(__dirname, '../public/riyan-crackers-logo.png');
       const startY = 40;
       doc.y = startY;
 

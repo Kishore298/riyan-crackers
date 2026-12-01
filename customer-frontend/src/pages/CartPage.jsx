@@ -4,6 +4,7 @@ import { ShoppingCart, ArrowRight, Trash2, ArrowLeft, X } from 'lucide-react';
 import useCartStore from '../store/cartStore';
 import QuantityControl from '../components/common/QuantityControl';
 import ConfirmModal from '../components/common/ConfirmModal';
+import FallbackImage from '../components/common/FallbackImage';
 import { formatCurrency } from '../utils/formatCurrency';
 
 const CartPage = ({ settings }) => {
@@ -103,13 +104,13 @@ const CartPage = ({ settings }) => {
               return (
               <div key={item.isCombo ? item.comboId : item.productId} className="card p-2 sm:p-3 flex gap-3 items-center">
                 <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-gray-50 flex-shrink-0">
-                  {item.image ? (
-                    <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-text-secondary text-xs">
-                      No Image
-                    </div>
-                  )}
+                  <FallbackImage
+                    src={item.image}
+                    fallbackSrc={settings?.business?.logo?.url || '/riyan-crackers-logo.png'}
+                    alt={item.name}
+                    className="w-full h-full object-cover"
+                    fallbackClassName="w-full h-full object-contain p-1.5 bg-white"
+                  />
                 </div>
 
                 <div className="flex-1 min-w-0">

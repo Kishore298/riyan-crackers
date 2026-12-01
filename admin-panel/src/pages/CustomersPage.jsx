@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Search, ShoppingBag, Download, Eye, X, Package } from 'lucide-react';
+import { Search, ShoppingBag, Download, Eye, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 import API from '../api/axios';
 import { formatCurrency, formatDate, formatDateTime } from '../utils/format';
@@ -483,13 +483,12 @@ const CustomersPage = () => {
                     const qty = item.quantity || 1;
                     return (
                       <div key={i} className="flex items-center gap-3 p-3 bg-white border border-border rounded-xl">
-                        {snap.image ? (
-                          <img src={snap.image} alt={name} className="w-10 h-10 rounded-lg object-cover bg-gray-50 flex-shrink-0" />
-                        ) : (
-                          <div className="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center flex-shrink-0">
-                            <Package size={16} className="text-gray-400" />
-                          </div>
-                        )}
+                        <img
+                          src={snap.image || '/riyan-crackers-logo.png'}
+                          alt={name}
+                          onError={(e) => { e.currentTarget.src = '/riyan-crackers-logo.png'; }}
+                          className={`w-10 h-10 rounded-lg flex-shrink-0 ${snap.image ? 'object-cover bg-gray-50' : 'object-contain p-1 bg-white border border-border'}`}
+                        />
                         <div className="flex-1 min-w-0">
                           <p className="font-medium text-gray-900 text-sm truncate">{name}</p>
                           <p className="text-xs text-text-secondary">Qty: {qty}</p>

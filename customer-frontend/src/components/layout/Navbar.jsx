@@ -33,8 +33,8 @@ const Navbar = ({ settings }) => {
     navigate('/');
   };
 
-  const businessName = settings?.business?.name || 'Paapi Crackers';
-  const logo = settings?.business?.logo?.url || '/paapi-logo.png';
+  const businessName = settings?.business?.name || 'Riyan Crackers';
+  const logo = settings?.business?.logo?.url || '/riyan-crackers-logo.png';
 
   const navLinks = [
     { to: '/', label: 'Shop', icon: Store },
