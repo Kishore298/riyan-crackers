@@ -7,7 +7,7 @@ const PrivacyPolicyPage = () => {
       <p className="text-text-secondary mb-8">How we collect, use, and protect your information.</p>
       <div className="card p-8 space-y-6 text-text-secondary leading-relaxed">
 
-        <p>Paapi Crackers ("we," "us," or "our") is committed to protecting your privacy. This Privacy Policy explains how your personal information is collected, used, and disclosed by Paapi Crackers when you use our website.</p>
+        <p>Riyan Crackers ("we," "us," or "our") is committed to protecting your privacy. This Privacy Policy explains how your personal information is collected, used, and disclosed by Riyan Crackers when you use our website.</p>
 
         <section>
           <h3 className="text-lg font-bold text-text-primary mb-2">1. Information We Collect</h3>
@@ -53,9 +53,10 @@ const PrivacyPolicyPage = () => {
         <section>
           <h3 className="text-lg font-bold text-text-primary mb-2">6. Contacting Us</h3>
           <p>If you have any questions about this Privacy Policy, please contact us at:</p>
-          <p className="mt-2"><strong>Paapi Crackers</strong><br />
-          Email: <a href="mailto:paapicrackers@gmail.com" className="text-primary hover:underline">paapicrackers@gmail.com</a><br />
-          Phone: <a href="tel:+918248061885" className="text-primary hover:underline">+91 82480 61885</a></p>
+          <p className="mt-2"><strong>Riyan Crackers</strong><br />
+          Email: <a href="mailto:riyancrackers@gmail.com" className="text-primary hover:underline">riyancrackers@gmail.com</a><br />
+          Phone: <a href="tel:+917550112122" className="text-primary hover:underline">+91 755 011 2122</a><br />
+          Address: 11/61, Kumaran Nagar, 2nd Main Road, Chinmaya Nagar, Tamil Nadu, India</p>
         </section>
 
       </div>

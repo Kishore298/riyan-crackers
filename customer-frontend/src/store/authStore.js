@@ -12,7 +12,7 @@ const useAuthStore = create(
       clearCustomer: () => set({ customer: null, isIdentified: false }),
     }),
     {
-      name: 'paapi-auth',
+      name: 'riyan-auth',
     }
   )
 );

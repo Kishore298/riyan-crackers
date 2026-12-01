@@ -44,7 +44,7 @@ exports.createCategory = async (req, res, next) => {
 
     let image = {};
     if (req.file) {
-      image = await storageProvider.upload(req.file.buffer, 'paapi-crackers/categories');
+      image = await storageProvider.upload(req.file.buffer, 'riyan-crackers/categories');
     }
 
     const category = await Category.create({
@@ -78,7 +78,7 @@ exports.updateCategory = async (req, res, next) => {
       if (category.image?.publicId) {
         await storageProvider.delete(category.image.publicId);
       }
-      category.image = await storageProvider.upload(req.file.buffer, 'paapi-crackers/categories');
+      category.image = await storageProvider.upload(req.file.buffer, 'riyan-crackers/categories');
     }
 
     await category.save();

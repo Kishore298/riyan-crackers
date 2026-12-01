@@ -13,17 +13,17 @@ const seedAdmin = async () => {
     console.log('Connected to MongoDB');
 
     // Create super admin if not exists
-    const existingAdmin = await User.findOne({ email: 'admin@paapicrackers.com' });
+    const existingAdmin = await User.findOne({ email: 'riyancrackers@gmail.com' });
     if (!existingAdmin) {
       await User.create({
         name: 'Super Admin',
-        email: 'admin@paapicrackers.com',
+        email: 'riyancrackers@gmail.com',
         password: 'PapiBanu',
-        phone: '8248061885',
+        phone: '7550112122',
         role: 'superAdmin',
       });
       console.log('Super Admin created:');
-      console.log('  Email: admin@paapicrackers.com');
+      console.log('  Email: riyancrackers@gmail.com');
       console.log('  Password: PapiBanu@5124');
     } else {
       console.log('Super Admin already exists.');

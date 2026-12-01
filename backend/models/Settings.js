@@ -9,28 +9,28 @@ const settingsSchema = new mongoose.Schema(
     },
 
     business: {
-      name: { type: String, default: 'Paapi Crackers' },
+      name: { type: String, default: 'Riyan Crackers' },
       logo: {
         url: { type: String },
         publicId: { type: String },
       },
       gstin: { type: String, trim: true, uppercase: true },
-      address: { type: String, trim: true },
+      address: { type: String, default: '11/61, Kumaran Nagar, 2nd Main Road, Chinmaya Nagar, Tamil Nadu, India', trim: true },
       city: { type: String, trim: true },
       state: { type: String, default: 'Tamil Nadu', trim: true },
       pincode: { type: String, trim: true },
-      phone: { type: String, trim: true },
-      email: { type: String, trim: true, lowercase: true },
+      phone: { type: String, default: '+91 755 011 2122', trim: true },
+      email: { type: String, default: 'riyancrackers@gmail.com', trim: true, lowercase: true },
     },
 
     website: {
-      title: { type: String, default: 'Paapi Crackers' },
+      title: { type: String, default: 'Riyan Crackers' },
       description: { type: String },
       contactInfo: {
-        phone: { type: String },
-        email: { type: String },
-        address: { type: String },
-        whatsapp: { type: String },
+        phone: { type: String, default: '+91 755 011 2122' },
+        email: { type: String, default: 'riyancrackers@gmail.com' },
+        address: { type: String, default: '11/61, Kumaran Nagar, 2nd Main Road, Chinmaya Nagar, Tamil Nadu, India' },
+        whatsapp: { type: String, default: '+91 755 011 2122' },
       },
     },
 

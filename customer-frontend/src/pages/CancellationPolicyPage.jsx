@@ -12,14 +12,14 @@ const CancellationPolicyPage = () => {
         <section>
           <h3 className="text-lg font-bold text-text-primary mb-2">1. Order Cancellations</h3>
           <ul className="list-disc pl-6 space-y-2">
-            <li><strong>Before Dispatch:</strong> You can cancel your order and receive a full refund if the order has not yet been dispatched from our Sivakasi warehouse. Please contact us immediately at <a href="tel:+918248061885" className="text-primary hover:underline">+91 82480 61885</a> to request a cancellation.</li>
+            <li><strong>Before Dispatch:</strong> You can cancel your order and receive a full refund if the order has not yet been dispatched from our warehouse. Please contact us immediately at <a href="tel:+917550112122" className="text-primary hover:underline">+91 755 011 2122</a> or <a href="mailto:riyancrackers@gmail.com" className="text-primary hover:underline">riyancrackers@gmail.com</a> to request a cancellation.</li>
             <li><strong>After Dispatch:</strong> Once your parcel is shipped, we cannot process any cancellations.</li>
           </ul>
         </section>
 
         <section>
           <h3 className="text-lg font-bold text-text-primary mb-2">2. Damaged or Defective Items</h3>
-          <p>We take extreme care in packing our items using thick corrugated boxes. However, if you receive a product that is visibly damaged due to transport mishandling, please take a photograph or video immediately upon opening the box and share it with us on WhatsApp. Claims must be made within <strong>24 hours</strong> of collecting the parcel. Approvals for partial refunds or replacements are at the sole discretion of Paapi Crackers management.</p>
+          <p>We take extreme care in packing our items using thick corrugated boxes. However, if you receive a product that is visibly damaged due to transport mishandling, please take a photograph or video immediately upon opening the box and share it with us on WhatsApp. Claims must be made within <strong>24 hours</strong> of collecting the parcel. Approvals for partial refunds or replacements are at the sole discretion of Riyan Crackers management.</p>
         </section>
 
         <section>

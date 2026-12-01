@@ -1,7 +1,7 @@
 import React from 'react';
 
 const FloatingWhatsApp = () => {
-  const phoneNumber = '918248061885';
+  const phoneNumber = '917550112122';
   const message = encodeURIComponent('Hi! Can you send me the product catalogue?');
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
 

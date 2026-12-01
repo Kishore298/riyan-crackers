@@ -7,7 +7,7 @@ const streamifier = require('streamifier');
  * Swap to local storage by implementing the same interface
  */
 
-const uploadToCloud = (fileBuffer, folder = 'paapi-crackers') => {
+const uploadToCloud = (fileBuffer, folder = 'riyan-crackers') => {
   return new Promise((resolve, reject) => {
     const stream = cloudinary.uploader.upload_stream(
       {

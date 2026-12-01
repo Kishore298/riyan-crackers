@@ -5,9 +5,9 @@ const ContactUsPage = ({ settings }) => {
   const contact = settings?.website?.contactInfo || {};
   const business = settings?.business || {};
 
-  const phone = contact.phone || business.phone;
-  const email = contact.email || business.email;
-  const address = contact.address || business.address;
+  const phone = contact.phone || business.phone || '+91 755 011 2122';
+  const email = contact.email || business.email || 'riyancrackers@gmail.com';
+  const address = contact.address || business.address || '11/61, Kumaran Nagar, 2nd Main Road, Chinmaya Nagar, Tamil Nadu, India';
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
@@ -47,12 +47,12 @@ const ContactUsPage = ({ settings }) => {
           <p className="text-text-secondary text-sm mb-2">Come say hello at our store HQ.</p>
           <div>
             <a 
-              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address || 'vembakottai sivakasi tamilnadu - 626231')}`} 
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`} 
               target="_blank" 
               rel="noopener noreferrer" 
               className="font-medium text-primary hover:underline text-sm px-4"
             >
-              {address || 'vembakottai sivakasi tamilnadu - 626231'}
+              {address}
             </a>
           </div>
         </div>

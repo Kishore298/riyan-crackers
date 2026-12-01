@@ -14,12 +14,12 @@ const generateInvoicePDF = (invoice) => {
       const biz = invoice.businessSnapshot || {};
       const cust = invoice.customerSnapshot || {};
 
-      const brandColor = '#7c3aed';
+      const brandColor = '#EA580C';
       const darkGray = '#374151';
       const lightGray = '#6b7280';
       const borderGray = '#e5e7eb';
       const bgGray = '#f3f4f6';
-      const bgPurple = '#f3e8ff';
+      const bgPurple = '#FFF2E8';
 
       // ---- HEADER ----
       const logoPath = path.join(__dirname, '../public/riyan-crackers-logo.png');
@@ -33,11 +33,11 @@ const generateInvoicePDF = (invoice) => {
       
       // Business Name
       doc.fontSize(22).font('Helvetica-Bold').fillColor(brandColor)
-         .text(biz.name || 'Paapi Crackers', 90, startY + 5);
+         .text(biz.name || 'Riyan Crackers', 90, startY + 5);
 
       doc.y = startY + 45;
       doc.fontSize(9).font('Helvetica-Bold').fillColor(darkGray)
-         .text(biz.name || 'Paapi Crackers', 40, doc.y);
+         .text(biz.name || 'Riyan Crackers', 40, doc.y);
       
       doc.font('Helvetica').fillColor(lightGray).moveDown(0.2);
       if (biz.address) {

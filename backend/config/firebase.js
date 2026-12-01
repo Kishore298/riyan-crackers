@@ -36,12 +36,12 @@ const sendPushNotification = async (token, title, body, data = {}) => {
       notification: { 
         title, 
         body,
-        imageUrl: 'https://paapicrackers.com/riyan-crackers-logo.png'
+        imageUrl: 'https://riyancrackers.com/riyan-crackers-logo.png'
       },
       webpush: {
         notification: {
-          icon: 'https://paapicrackers.com/riyan-crackers-logo.png',
-          badge: 'https://paapicrackers.com/riyan-crackers-logo.png'
+          icon: 'https://riyancrackers.com/riyan-crackers-logo.png',
+          badge: 'https://riyancrackers.com/riyan-crackers-logo.png'
         }
       },
       data: Object.fromEntries(

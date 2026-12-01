@@ -13,7 +13,7 @@ const ShippingPolicyPage = () => {
           <h3 className="text-lg font-bold text-text-primary mb-2">1. Dispatch Process</h3>
           <ul className="list-disc pl-6 space-y-1">
             <li>All confirmed orders are processed and packed within 2-3 business days.</li>
-            <li>Once packed, the parcel is dropped at the nearest partnered Transport office in Sivakasi.</li>
+            <li>Once packed, the parcel is dropped at the nearest partnered Transport office.</li>
             <li>We will inform you via email, SMS, or WhatsApp with the order status once dispatched.</li>
           </ul>
         </section>
@@ -29,7 +29,7 @@ const ShippingPolicyPage = () => {
 
         <section>
           <h3 className="text-lg font-bold text-text-primary mb-2">3. Delivery Timelines</h3>
-          <p className="mb-2">Delivery speed depends heavily on your geographic location relative to Sivakasi, Tamil Nadu.</p>
+          <p className="mb-2">Delivery speed depends heavily on your geographic location relative to our dispatch hub in Tamil Nadu.</p>
           <div className="overflow-x-auto">
             <table className="w-full text-sm border border-border rounded-lg overflow-hidden">
               <thead className="bg-gray-50">

@@ -6,6 +6,10 @@ const Footer = ({ settings }) => {
   const business = settings?.business || {};
   const contact = settings?.website?.contactInfo || {};
 
+  const phone = contact.phone || business.phone || '+91 755 011 2122';
+  const email = contact.email || business.email || 'riyancrackers@gmail.com';
+  const address = contact.address || business.address || '11/61, Kumaran Nagar, 2nd Main Road, Chinmaya Nagar, Tamil Nadu, India';
+
   return (
     <footer className="bg-white border-t border-border mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
@@ -61,42 +65,36 @@ const Footer = ({ settings }) => {
           <div>
             <h4 className="font-semibold text-text-primary mb-3">Contact Us</h4>
             <ul className="space-y-3">
-              {(contact.phone || business.phone) && (
-                <li className="flex items-center gap-2 text-sm text-text-secondary">
-                  <Phone size={14} className="text-primary flex-shrink-0" />
-                  <a href={`tel:${contact.phone || business.phone}`} className="hover:text-primary transition-colors">
-                    {contact.phone || business.phone}
-                  </a>
-                </li>
-              )}
-              {(contact.email || business.email) && (
-                <li className="flex items-center gap-2 text-sm text-text-secondary">
-                  <Mail size={14} className="text-primary flex-shrink-0" />
-                  <a href={`mailto:${contact.email || business.email}`} className="hover:text-primary transition-colors">
-                    {contact.email || business.email}
-                  </a>
-                </li>
-              )}
-              {(contact.address || business.address) && (
-                <li className="flex items-start gap-2 text-sm text-text-secondary">
-                  <MapPin size={14} className="text-primary flex-shrink-0 mt-0.5" />
-                  <a 
-                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address || business.address || '')}`} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="hover:text-primary transition-colors"
-                  >
-                    {contact.address || business.address}
-                  </a>
-                </li>
-              )}
+              <li className="flex items-center gap-2 text-sm text-text-secondary">
+                <Phone size={14} className="text-primary flex-shrink-0" />
+                <a href={`tel:${phone.replace(/\s+/g, '')}`} className="hover:text-primary transition-colors">
+                  {phone}
+                </a>
+              </li>
+              <li className="flex items-center gap-2 text-sm text-text-secondary">
+                <Mail size={14} className="text-primary flex-shrink-0" />
+                <a href={`mailto:${email}`} className="hover:text-primary transition-colors">
+                  {email}
+                </a>
+              </li>
+              <li className="flex items-start gap-2 text-sm text-text-secondary">
+                <MapPin size={14} className="text-primary flex-shrink-0 mt-0.5" />
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-primary transition-colors"
+                >
+                  {address}
+                </a>
+              </li>
             </ul>
           </div>
         </div>
 
         <div className="border-t border-border mt-8 pt-6 text-center">
           <p className="text-sm text-text-secondary">
-            © {new Date().getFullYear()} {business.name || 'Paapi Crackers'}. All rights reserved.
+            © {new Date().getFullYear()} {business.name || 'Riyan Crackers'}. All rights reserved.
           </p>
         </div>
       </div>

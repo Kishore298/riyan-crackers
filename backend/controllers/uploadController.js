@@ -7,7 +7,7 @@ exports.uploadImage = async (req, res, next) => {
       return res.status(400).json({ success: false, message: 'No file uploaded.' });
     }
 
-    const folder = req.body.folder || 'paapi-crackers/general';
+    const folder = req.body.folder || 'riyan-crackers/general';
     const result = await storageProvider.upload(req.file.buffer, folder);
 
     res.json({ success: true, data: result });

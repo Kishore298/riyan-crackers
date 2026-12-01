@@ -60,7 +60,7 @@ const DiwaliSchemeModal = () => {
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
 
       <div
-        className="relative z-10 w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden border border-orange-200 lightbox-image"
+        className="relative z-10 w-fit max-w-[min(92vw,440px)] max-h-[94vh] flex flex-col bg-white rounded-3xl shadow-2xl overflow-hidden border border-orange-200 lightbox-image"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close button */}
@@ -76,18 +76,18 @@ const DiwaliSchemeModal = () => {
         {/* Poster preview */}
         <div
           onClick={handleViewDetails}
-          className="bg-slate-950 flex items-center justify-center cursor-pointer"
+          className="cursor-pointer flex items-center justify-center overflow-hidden"
           title="Click to view full Diwali Savings Scheme details"
         >
           <img
             src="/diwali-savings-scheme.jpeg"
             alt="Riyan Crackers Diwali Savings Scheme Poster"
-            className="w-full max-h-[65vh] object-contain"
+            className="block w-auto max-w-full max-h-[75vh] object-contain"
           />
         </div>
 
         {/* Footer CTA */}
-        <div className="p-4 sm:p-5 bg-gradient-to-b from-orange-50/70 to-white border-t border-orange-100">
+        <div className="p-4 sm:p-5 min-w-[280px] sm:min-w-[320px] bg-gradient-to-b from-orange-50/70 to-white border-t border-orange-100">
           <div className="flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary mb-2">
             <Flame size={14} className="fill-primary text-primary" />
             <span>Bonus Included + Free Door Delivery*</span>

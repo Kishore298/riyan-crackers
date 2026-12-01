@@ -22,16 +22,16 @@ const getTransporter = () => {
 const getEmailTemplate = (content) => {
   return `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
-      <div style="background-color: #7c3aed; padding: 24px; text-align: center;">
+      <div style="background-color: #EA580C; padding: 24px; text-align: center;">
         <img src="cid:riyan-crackers-logo" alt="Riyan Crackers Logo" style="height: 60px; object-fit: contain; margin-bottom: 0;" />
       </div>
       <div style="padding: 30px; color: #374151; line-height: 1.6; font-size: 15px;">
         ${content}
       </div>
       <div style="background-color: #f3f4f6; padding: 20px; text-align: center; color: #6b7280; font-size: 12px; border-top: 1px solid #e5e7eb;">
-        <p style="margin: 0; font-weight: bold;">Paapi Crackers</p>
+        <p style="margin: 0; font-weight: bold;">Riyan Crackers</p>
         <p style="margin: 5px 0 0;">Sparkling deals for your celebrations!</p>
-        <p style="margin: 15px 0 0;">&copy; ${new Date().getFullYear()} Paapi Crackers. All rights reserved.</p>
+        <p style="margin: 15px 0 0;">&copy; ${new Date().getFullYear()} Riyan Crackers. All rights reserved.</p>
       </div>
     </div>
   `;
@@ -60,7 +60,7 @@ const sendEmail = async ({ to, subject, html, text, attachments = [] }) => {
     }
 
     const info = await mail.sendMail({
-      from: `"${process.env.SMTP_FROM_NAME || 'Paapi Crackers'}" <${process.env.SMTP_FROM || process.env.SMTP_USER}>`,
+      from: `"${process.env.SMTP_FROM_NAME || 'Riyan Crackers'}" <${process.env.SMTP_FROM || process.env.SMTP_USER}>`,
       to,
       subject,
       html: finalHtml,
@@ -106,7 +106,7 @@ const sendOrderConfirmationEmail = async (order, pdfBuffer = null) => {
     to: order.customerDetails.email,
     subject: `Order Confirmed - #${order.orderNumber}`,
     html: `
-      <h2 style="color: #7c3aed; margin-top: 0;">Order Confirmed! 🎉</h2>
+      <h2 style="color: #EA580C; margin-top: 0;">Order Confirmed! 🎉</h2>
       <p>Hi <strong>${order.customerDetails.name}</strong>,</p>
       <p>Thank you for shopping with us! Your order <strong>#${order.orderNumber}</strong> has been placed successfully.</p>
       <div style="background-color: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; padding: 15px; margin: 20px 0;">
@@ -128,7 +128,7 @@ const sendOrderConfirmationEmail = async (order, pdfBuffer = null) => {
           <tfoot>
             <tr>
               <td colspan="5" style="padding-top: 15px; text-align: right; font-weight: bold; color: #111827;">Grand Total:</td>
-              <td style="padding-top: 15px; text-align: right; font-weight: bold; color: #7c3aed; font-size: 18px;">₹${order.grandTotal}</td>
+              <td style="padding-top: 15px; text-align: right; font-weight: bold; color: #EA580C; font-size: 18px;">₹${order.grandTotal}</td>
             </tr>
           </tfoot>
         </table>
@@ -164,7 +164,7 @@ const sendOrderDispatchedEmail = async (order) => {
     to: order.customerDetails.email,
     subject: `Order Dispatched - #${order.orderNumber}`,
     html: `
-      <h2 style="color: #7c3aed; margin-top: 0;">Order Dispatched! 🚚</h2>
+      <h2 style="color: #EA580C; margin-top: 0;">Order Dispatched! 🚚</h2>
       <p>Hi <strong>${order.customerDetails.name}</strong>,</p>
       <p>Great news! Your order <strong>#${order.orderNumber}</strong> has been carefully packed and dispatched from our warehouse.</p>
       <div style="background-color: #f3f4f6; border-radius: 6px; padding: 20px; text-align: center; margin: 25px 0;">

@@ -38,7 +38,7 @@ exports.updateSettings = async (req, res, next) => {
       if (settings.business.logo?.publicId) {
         await storageProvider.delete(settings.business.logo.publicId);
       }
-      settings.business.logo = await storageProvider.upload(req.file.buffer, 'paapi-crackers/settings');
+      settings.business.logo = await storageProvider.upload(req.file.buffer, 'riyan-crackers/settings');
     }
 
     await settings.save();

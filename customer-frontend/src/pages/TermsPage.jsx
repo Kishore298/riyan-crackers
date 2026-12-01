@@ -9,7 +9,7 @@ const TermsPage = () => {
 
         <section>
           <h3 className="text-lg font-bold text-text-primary mb-2">1. Acceptance of Terms</h3>
-          <p>By accessing and placing an order with Paapi Crackers, you confirm that you are in agreement with and bound by the terms and conditions outlined below. These terms apply to the entire website and any email, WhatsApp, or other type of communication between you and Paapi Crackers.</p>
+          <p>By accessing and placing an order with Riyan Crackers, you confirm that you are in agreement with and bound by the terms and conditions outlined below. These terms apply to the entire website and any email, WhatsApp, or other type of communication between you and Riyan Crackers.</p>
         </section>
 
         <section>
@@ -33,12 +33,12 @@ const TermsPage = () => {
 
         <section>
           <h3 className="text-lg font-bold text-text-primary mb-2">5. Transport and Liability</h3>
-          <p>Our products are strictly regulated goods. We dispatch materials through licensed, third-party logistics/transport agencies. Once the consignment is handed over to the transport agency, Paapi Crackers is not directly liable for transport delays or damages, though we will assist in resolving any issues with the transporter to the best of our ability.</p>
+          <p>Our products are strictly regulated goods. We dispatch materials through licensed, third-party logistics/transport agencies. Once the consignment is handed over to the transport agency, Riyan Crackers is not directly liable for transport delays or damages, though we will assist in resolving any issues with the transporter to the best of our ability.</p>
         </section>
 
         <section>
           <h3 className="text-lg font-bold text-text-primary mb-2">6. Jurisdiction</h3>
-          <p>Any disputes arising out of these terms and conditions shall be subject to the exclusive jurisdiction of the courts in Sivakasi, Tamil Nadu.</p>
+          <p>Any disputes arising out of these terms and conditions shall be subject to the exclusive jurisdiction of the courts in Chennai, Tamil Nadu.</p>
         </section>
 
       </div>

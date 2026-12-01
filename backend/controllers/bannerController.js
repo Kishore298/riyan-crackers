@@ -28,7 +28,7 @@ exports.createBanner = async (req, res, next) => {
       return res.status(400).json({ success: false, message: 'Banner image is required.' });
     }
 
-    const image = await storageProvider.upload(req.file.buffer, 'paapi-crackers/banners');
+    const image = await storageProvider.upload(req.file.buffer, 'riyan-crackers/banners');
 
     const banner = await Banner.create({
       title,
@@ -62,7 +62,7 @@ exports.updateBanner = async (req, res, next) => {
       if (banner.image?.publicId) {
         await storageProvider.delete(banner.image.publicId);
       }
-      banner.image = await storageProvider.upload(req.file.buffer, 'paapi-crackers/banners');
+      banner.image = await storageProvider.upload(req.file.buffer, 'riyan-crackers/banners');
     }
 
     await banner.save();

@@ -23,8 +23,8 @@ const OrderSuccessPage = ({ settings }) => {
     fetchOrder();
   }, [orderId]);
 
-  const whatsappNumber = settings?.website?.contactInfo?.whatsapp || settings?.business?.phone || '';
-  const paymentPhone = settings?.business?.phone || whatsappNumber || '+91 00000 00000';
+  const whatsappNumber = settings?.website?.contactInfo?.whatsapp || settings?.business?.phone || '+91 755 011 2122';
+  const paymentPhone = settings?.business?.phone || whatsappNumber || '+91 755 011 2122';
 
   // Build WhatsApp deep link
   const getWhatsAppLink = () => {

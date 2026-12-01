@@ -93,7 +93,7 @@ exports.createCombo = async (req, res, next) => {
 
     let image = {};
     if (req.file) {
-      image = await storageProvider.upload(req.file.buffer, 'paapi-crackers/combos');
+      image = await storageProvider.upload(req.file.buffer, 'riyan-crackers/combos');
     }
 
     // Parse products if sent as JSON string
@@ -154,7 +154,7 @@ exports.updateCombo = async (req, res, next) => {
       if (combo.image?.publicId) {
         await storageProvider.delete(combo.image.publicId);
       }
-      combo.image = await storageProvider.upload(req.file.buffer, 'paapi-crackers/combos');
+      combo.image = await storageProvider.upload(req.file.buffer, 'riyan-crackers/combos');
     }
 
     await combo.save();

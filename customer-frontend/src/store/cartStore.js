@@ -151,7 +151,7 @@ const useCartStore = create(
       },
     }),
     {
-      name: 'paapi-cart',
+      name: 'riyan-cart',
     }
   )
 );

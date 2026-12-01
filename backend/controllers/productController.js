@@ -88,7 +88,7 @@ exports.createProduct = async (req, res, next) => {
     // Handle image upload
     let image = {};
     if (req.file) {
-      image = await storageProvider.upload(req.file.buffer, 'paapi-crackers/products');
+      image = await storageProvider.upload(req.file.buffer, 'riyan-crackers/products');
     }
 
     // Extract YouTube video ID from URL if full URL provided
@@ -166,7 +166,7 @@ exports.updateProduct = async (req, res, next) => {
       if (product.image?.publicId) {
         await storageProvider.delete(product.image.publicId);
       }
-      product.image = await storageProvider.upload(req.file.buffer, 'paapi-crackers/products');
+      product.image = await storageProvider.upload(req.file.buffer, 'riyan-crackers/products');
     }
 
     await product.save();

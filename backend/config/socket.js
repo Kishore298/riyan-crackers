@@ -4,16 +4,7 @@ const initSocket = (server) => {
   const { Server } = require('socket.io');
   io = new Server(server, {
     cors: {
-      origin: [
-        "https://paapicrackers.com",
-        "https://www.paapicrackers.com",
-        "https://admin.paapicrackers.com",
-        "https://www.admin.paapicrackers.com",
-        "http://localhost:3000",
-        "http://localhost:3001",
-        process.env.CUSTOMER_FRONTEND_URL,
-        process.env.ADMIN_FRONTEND_URL
-      ].filter(Boolean),
+      origin: '*',
       methods: ['GET', 'POST'],
     },
   });

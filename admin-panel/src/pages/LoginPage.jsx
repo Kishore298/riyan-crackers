@@ -46,7 +46,7 @@ const LoginPage = () => {
             Admin Portal
           </h2>
           <p className="mt-2 text-sm text-gray-600">
-            Sign in to manage Paapi Crackers
+            Sign in to manage Riyan Crackers
           </p>
         </div>
         
@@ -63,7 +63,7 @@ const LoginPage = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="input-field pl-10 bg-gray-50 focus:bg-white"
-                  placeholder="admin@paapicrackers.com"
+                  placeholder="riyancrackers@gmail.com"
                   required
                 />
               </div>
