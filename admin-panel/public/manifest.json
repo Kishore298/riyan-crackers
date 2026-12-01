@@ -1,6 +1,6 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "Riyan Admin",
+  "name": "Riyan Crackers Admin",
   "icons": [
     {
       "src": "riyan-crackers-logo.png",
@@ -10,6 +10,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
+  "theme_color": "#EA580C",
   "background_color": "#ffffff"
 }

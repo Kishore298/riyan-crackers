@@ -142,13 +142,73 @@ const settingsSchema = new mongoose.Schema(
   }
 );
 
+const BRAND_DEFAULTS = {
+  name: 'Riyan Crackers',
+  phone: '+91 755 011 2122',
+  email: 'riyancrackers@gmail.com',
+  address: '11/61, Kumaran Nagar, 2nd Main Road, Chinmaya Nagar, Tamil Nadu, India',
+};
+
+function migrateLegacyBrandSettings(settings) {
+  let dirty = false;
+  if (!settings.business) settings.business = {};
+  if (!settings.website) settings.website = {};
+  if (!settings.website.contactInfo) settings.website.contactInfo = {};
+
+  if (/paapi/i.test(settings.business.name || '')) {
+    settings.business.name = BRAND_DEFAULTS.name;
+    dirty = true;
+  }
+  if (/paapi/i.test(settings.website.title || '')) {
+    settings.website.title = BRAND_DEFAULTS.name;
+    dirty = true;
+  }
+  if (/paapi/i.test(settings.business.email || '')) {
+    settings.business.email = BRAND_DEFAULTS.email;
+    dirty = true;
+  }
+  if (/paapi/i.test(settings.website.contactInfo.email || '')) {
+    settings.website.contactInfo.email = BRAND_DEFAULTS.email;
+    dirty = true;
+  }
+  if (/82480/.test(settings.business.phone || '')) {
+    settings.business.phone = BRAND_DEFAULTS.phone;
+    dirty = true;
+  }
+  if (/82480/.test(settings.website.contactInfo.phone || '')) {
+    settings.website.contactInfo.phone = BRAND_DEFAULTS.phone;
+    dirty = true;
+  }
+  if (/82480/.test(settings.website.contactInfo.whatsapp || '')) {
+    settings.website.contactInfo.whatsapp = BRAND_DEFAULTS.phone;
+    dirty = true;
+  }
+  if (/sivakasi|vembakottai/i.test(settings.business.address || '')) {
+    settings.business.address = BRAND_DEFAULTS.address;
+    dirty = true;
+  }
+  if (/sivakasi|vembakottai/i.test(settings.website.contactInfo.address || '')) {
+    settings.website.contactInfo.address = BRAND_DEFAULTS.address;
+    dirty = true;
+  }
+  if (/paapi/i.test(settings.business.logo?.url || '')) {
+    settings.business.logo = {};
+    dirty = true;
+  }
+
+  return dirty;
+}
+
 // Ensure singleton
 settingsSchema.statics.getSettings = async function () {
   let settings = await this.findById('app-settings');
   if (!settings) {
     settings = await this.create({ _id: 'app-settings' });
+  } else if (migrateLegacyBrandSettings(settings)) {
+    await settings.save();
   }
   return settings;
 };
 
 module.exports = mongoose.model('Settings', settingsSchema);
+module.exports.migrateLegacyBrandSettings = migrateLegacyBrandSettings;
