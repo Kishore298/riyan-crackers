@@ -51,8 +51,10 @@ function App() {
     };
     fetchSettings();
 
-    // Socket.IO connection
-    const socket = io(SOCKET_URL);
+    // Socket.IO connection (prefer WebSocket to avoid HTTP polling POST 403s on LiteSpeed/WAF)
+    const socket = io(SOCKET_URL, {
+      transports: ['websocket', 'polling'],
+    });
 
     socket.on('connect', () => {
       if (customer?._id) {

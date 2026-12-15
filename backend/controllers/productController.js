@@ -34,7 +34,7 @@ exports.getProducts = async (req, res, next) => {
     else sortObj = { globalOrder: 1, category: 1, name: 1 };
 
     const [products, total] = await Promise.all([
-      Product.find(filter).populate('category', 'name slug').sort(sortObj).skip(skip).limit(parseInt(limit)).lean(),
+      Product.find(filter).select('-barcodeData').populate('category', 'name slug').sort(sortObj).skip(skip).limit(parseInt(limit)).lean(),
       Product.countDocuments(filter),
     ]);
 

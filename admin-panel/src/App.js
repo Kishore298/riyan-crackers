@@ -45,7 +45,9 @@ function App() {
     if (user?.role && ['superAdmin', 'admin'].includes(user.role)) {
       const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:5000';
       const socketUrl = process.env.REACT_APP_SOCKET_URL || apiUrl.replace(/\/api\/?$/, '');
-      const socket = io(socketUrl);
+      const socket = io(socketUrl, {
+        transports: ['websocket', 'polling'],
+      });
       
       // Fetch initial notifications
       API.get('/notifications').then(res => {
