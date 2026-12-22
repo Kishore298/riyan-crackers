@@ -12,21 +12,23 @@ const seedAdmin = async () => {
     await mongoose.connect(process.env.MONGODB_URI);
     console.log('Connected to MongoDB');
 
-    // Create super admin if not exists
+    // Create super admin if not exists, or update password
     const existingAdmin = await User.findOne({ email: 'riyancrackers@gmail.com' });
     if (!existingAdmin) {
       await User.create({
         name: 'Super Admin',
         email: 'riyancrackers@gmail.com',
-        password: 'PapiBanu',
+        password: 'Riyan@2023',
         phone: '7550112122',
         role: 'superAdmin',
       });
       console.log('Super Admin created:');
       console.log('  Email: riyancrackers@gmail.com');
-      console.log('  Password: PapiBanu@5124');
+      console.log('  Password: Riyan@2023');
     } else {
-      console.log('Super Admin already exists.');
+      existingAdmin.password = 'Riyan@2023';
+      await existingAdmin.save();
+      console.log('Super Admin already exists. Password updated to Riyan@2023.');
     }
 
     // Initialize settings if not exists

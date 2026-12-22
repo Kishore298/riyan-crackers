@@ -47,7 +47,7 @@ const BannersPage = () => {
       data.append('title', formData.title);
       data.append('link', formData.link);
       data.append('active', formData.active);
-      data.append('order', formData.order);
+      data.append('displayOrder', formData.order);
       data.append('image', imageFile);
 
       await API.post('/banners', data, { headers: { 'Content-Type': 'multipart/form-data' }});
@@ -87,12 +87,12 @@ const BannersPage = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-wrap justify-between items-center gap-3">
         <div>
           <h1 className="text-2xl font-bold text-text-primary">Banners</h1>
           <p className="text-sm text-text-secondary">Manage homepage promotional banners</p>
         </div>
-        <button onClick={openModal} className="btn-primary flex items-center gap-2">
+        <button onClick={openModal} className="btn-primary flex items-center gap-2 shrink-0">
           <Plus size={18} /> Upload Banner
         </button>
       </div>
@@ -109,7 +109,7 @@ const BannersPage = () => {
         </div>
       </div>
 
-      <div className="card p-6">
+      <div className="card p-4 sm:p-6">
         {loading ? (
           <div className="py-20 text-center"><div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto"></div></div>
         ) : (
@@ -120,32 +120,44 @@ const BannersPage = () => {
                </div>
             ) : (
               banners.map(banner => (
-                <div key={banner._id} className="flex items-center gap-4 p-4 border border-border rounded-xl bg-gray-50 hover:bg-gray-100 transition-colors group">
-                  <div className="cursor-move text-gray-400 hover:text-gray-600">
-                    <GripVertical size={20} />
+                <div
+                  key={banner._id}
+                  className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 p-3 sm:p-4 border border-border rounded-xl bg-gray-50 hover:bg-gray-100 transition-colors group"
+                >
+                  <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+                    <div className="cursor-move text-gray-400 hover:text-gray-600 shrink-0">
+                      <GripVertical size={20} />
+                    </div>
+
+                    <div className="flex-1 aspect-[3/1] sm:flex-none sm:aspect-auto sm:w-48 sm:h-16 rounded-lg overflow-hidden bg-gray-200 border border-border">
+                      <img src={banner.image.url} alt={banner.title || 'Banner'} className="w-full h-full object-cover" />
+                    </div>
                   </div>
-                  
-                  <div className="w-48 h-16 rounded-lg overflow-hidden bg-gray-200 shrink-0 border border-border">
-                    <img src={banner.image.url} alt={banner.title} className="w-full h-full object-cover" />
-                  </div>
-                  
-                  <div className="flex-1 min-w-0">
-                    <p className="font-medium text-text-primary">{banner.title || 'Untitled Banner'}</p>
-                    <p className="text-xs text-text-secondary truncate">{banner.link || 'No link provided'}</p>
-                  </div>
-                  
-                  <div className="flex items-center gap-4">
-                    <label className="flex items-center gap-2 cursor-pointer">
-                      <span className="text-sm font-medium text-text-secondary">Active</span>
-                      <div className={`w-10 h-5 rounded-full transition-colors relative ${banner.active ? 'bg-success' : 'bg-gray-300'}`}>
-                        <input type="checkbox" checked={banner.active} onChange={() => toggleActive(banner)} className="sr-only" />
-                        <div className={`absolute top-0.5 w-4 h-4 rounded-full bg-white transition-transform ${banner.active ? 'left-5' : 'left-1'}`}></div>
-                      </div>
-                    </label>
-                    <div className="h-6 w-px bg-border"></div>
-                    <button onClick={() => handleDelete(banner._id)} className="p-2 text-red-500 hover:bg-red-100 rounded-lg opacity-0 group-hover:opacity-100 transition-all">
-                      <Trash2 size={18} />
-                    </button>
+
+                  <div className="flex items-center justify-between gap-3 flex-1 min-w-0 pt-2 border-t border-border/60 sm:pt-0 sm:border-t-0">
+                    <div className="flex-1 min-w-0">
+                      <p className="font-medium text-text-primary truncate">{banner.title || 'Untitled Banner'}</p>
+                      <p className="text-xs text-text-secondary truncate">{banner.link || 'No link provided'}</p>
+                    </div>
+
+                    <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+                      <label className="flex items-center gap-2 cursor-pointer">
+                        <span className="text-sm font-medium text-text-secondary">Active</span>
+                        <div className={`w-10 h-5 rounded-full transition-colors relative ${banner.active ? 'bg-success' : 'bg-gray-300'}`}>
+                          <input type="checkbox" checked={banner.active} onChange={() => toggleActive(banner)} className="sr-only" />
+                          <div className={`absolute top-0.5 w-4 h-4 rounded-full bg-white transition-transform ${banner.active ? 'left-5' : 'left-1'}`}></div>
+                        </div>
+                      </label>
+                      <div className="h-6 w-px bg-border"></div>
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(banner._id)}
+                        aria-label="Delete banner"
+                        className="p-2 text-red-500 hover:bg-red-100 rounded-lg opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-all"
+                      >
+                        <Trash2 size={18} />
+                      </button>
+                    </div>
                   </div>
                 </div>
               ))

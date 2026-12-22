@@ -10,8 +10,8 @@ const roleCheck = require('../middleware/roleCheck');
 router.post('/identify', identifyCustomer);
 
 // Admin routes
-router.post('/', protect, roleCheck('orderManager'), createCustomer);
-router.get('/', protect, roleCheck('orderManager'), getCustomers);
+router.post('/', protect, roleCheck('orderManager', 'posOperator'), createCustomer);
+router.get('/', protect, roleCheck('orderManager', 'posOperator'), getCustomers);
 // Admin & Customer routes (Customers need to fetch/update their own data)
 router.get('/:id', getCustomer);
 router.put('/:id', updateCustomer);

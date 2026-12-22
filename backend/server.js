@@ -53,6 +53,22 @@ app.use(morgan('dev'));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
+// Support X-HTTP-Method-Override so POST requests can tunnel PUT/DELETE/PATCH
+// when an upstream proxy or WAF (e.g. LiteSpeed) blocks those methods with 403.
+const ALLOWED_METHOD_OVERRIDES = new Set(['PUT', 'DELETE', 'PATCH']);
+app.use((req, res, next) => {
+  if (req.method === 'POST') {
+    const override = req.headers['x-http-method-override'];
+    if (override) {
+      const normalized = String(override).trim().toUpperCase();
+      if (ALLOWED_METHOD_OVERRIDES.has(normalized)) {
+        req.method = normalized;
+      }
+    }
+  }
+  next();
+});
+
 // Rate limiting
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes

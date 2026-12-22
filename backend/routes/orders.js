@@ -13,10 +13,10 @@ router.post('/', onlineSalesCheck, createOrder);
 router.get('/customer/:customerId', getCustomerOrders);
 
 // Admin routes
-router.get('/', protect, roleCheck('orderManager'), getOrders);
+router.get('/', protect, roleCheck('orderManager', 'posOperator'), getOrders);
 router.get('/:id', getOrder);
-router.put('/:id/status', protect, roleCheck('orderManager'), updateOrderStatus);
-router.put('/:id/payment', protect, roleCheck('orderManager'), updatePaymentStatus);
-router.put('/:id', protect, roleCheck('orderManager'), updateOrder);
+router.put('/:id/status', protect, roleCheck('orderManager', 'posOperator'), updateOrderStatus);
+router.put('/:id/payment', protect, roleCheck('orderManager', 'posOperator'), updatePaymentStatus);
+router.put('/:id', protect, roleCheck('orderManager', 'posOperator'), updateOrder);
 
 module.exports = router;

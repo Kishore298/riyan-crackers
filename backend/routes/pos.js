@@ -9,7 +9,7 @@ const roleCheck = require('../middleware/roleCheck');
 router.post('/sale', protect, roleCheck('posOperator'), createPOSSale);
 router.get('/sales', protect, roleCheck('posOperator'), getPOSSales);
 router.get('/stats/today', protect, roleCheck('posOperator'), getTodayStats);
-router.get('/sales/:id', protect, roleCheck('superAdmin', 'admin', 'operator'), getPOSSale);
+router.get('/sales/:id', protect, roleCheck('superAdmin', 'admin', 'posOperator'), getPOSSale);
 router.put('/sales/:id', protect, roleCheck('superAdmin', 'admin'), updatePOSSale);
 router.put('/sales/:id/cancel', protect, roleCheck('superAdmin', 'admin'), cancelPOSSale);
 
